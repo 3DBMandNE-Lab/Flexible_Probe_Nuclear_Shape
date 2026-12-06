@@ -28,7 +28,7 @@ Each plot is written as its own PDF and PNG, named after its panel (`output/Fig2
 
 ## What is reproduced
 
-All data plots of Figures 1–6 and Supplementary Figures 1–5. Micrographs (Fig. 1a, 2a) and illustrations (the timeline in Fig. 4a, the cross-sections in Fig. 6a–c) are not data plots and are not included.
+All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fig. 1a, 2a) and illustrations (the timeline in Fig. 4a, the cross-sections in Fig. 6a–c) are not data plots and are not included.
 
 | Panel | Code | What is plotted |
 |---|---|---|
@@ -79,6 +79,11 @@ All data plots of Figures 1–6 and Supplementary Figures 1–5. Micrographs (Fi
 | SuppFig4b | `plots/supp.py` | Share of nuclei set aside against glial transcripts on the animal's nuclei |
 | SuppFig4c | `plots/supp.py` | Operated minus unoperated log2 for three gene sets in retained and set-aside nuclei |
 | SuppFig5 | `plots/supp.py` | Retrained accuracy of the electrode set minus the measured-lesion run with the same seed, per seed |
+| SuppFig6b | `plots/supp.py` | Per library not in the reference: share of nuclei given the same subclass by the deposited model and by the model refitted without the study |
+| SuppFig6c | `plots/supp.py` | Source-study annotation against transferred subclass (deposited model), nuclei per pair |
+| SuppFig6d | `plots/supp.py` | Agreement with the source annotation per author type and library, for both models |
+| SuppFig6e | `plots/supp.py` | Agreement with the source annotation by bin of the two fit measures (deposited model) |
+| SuppFig6f | `plots/supp.py` | Exploratory: marker transcripts in the subclasses dividing the source study's Pyr IV type, beside the same subclasses in the other eight studies |
 
 Time points are `4h`, `5d`, `2wk`, `8wk`, `18wk` after implantation and `stab_1wk` (stab without a retained device, 1 week). Units and normalisations are in the column names.
 
