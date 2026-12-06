@@ -28,7 +28,7 @@ Each plot is written as its own PDF and PNG, named after its panel (`output/Fig2
 
 ## What is reproduced
 
-All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fig. 1a, 2a) and illustrations (the timeline in Fig. 4a, the cross-sections in Fig. 6a–c) are not data plots and are not included.
+All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fig. 1a, 2a) and illustrations (the timeline in Fig. 4c, the cross-sections in Fig. 6a–c) are not data plots and are not included.
 
 | Panel | Code | What is plotted |
 |---|---|---|
@@ -54,15 +54,16 @@ All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fi
 | Fig3e | `plots/fig3.py` | Clock-gene scores of each animal's neurons |
 | Fig3f | `plots/fig3.py` | Share of excitatory neurons expressing activity-dependent genes against the hour of death |
 | Fig3g | `plots/fig3.py` | Excitatory nuclei on the UMAP, animals killed before 11:30 and after 13:30 |
-| Fig4a | `plots/fig4.py` | UMAP of neuronal nuclei by type |
-| Fig4b | `plots/fig4.py` | Share of each of 76 fine neuronal states in unoperated (median of animals) and operated animals |
-| Fig4c | `plots/fig4.py` | Neuronal composition per animal: excitatory types as % of excitatory neurons, interneuron types as % of interneurons |
-| Fig4d | `plots/fig4.py` | UMAP of 17,319 sorted NeuN-negative nuclei by population (also used for Fig. 4e, 4g and Supplementary Fig. 4a) |
-| Fig4e | `plots/fig4.py` | Newly formed oligodendrocytes as % of the oligodendrocyte lineage per animal |
-| Fig4g | `plots/fig4.py` | Microglial nuclei with Cd74 and core identity |
-| Fig4f | `plots/fig4.py` | Arrays: mean log2 signal of Gpr17, Bcas1, Enpp6, Tcf7l2, Tns3, Itpr2, Bmp4, Neu4, Fyn, relative to the mean of the craniotomy arrays of the same week |
-| Fig4h | `plots/fig4.py` | Arrays: mean log2 signal of Cd74, RT1-Da, RT1-Db1, relative to the mean of the craniotomy arrays of the same week |
-| Fig4i | `plots/fig4.py` | Per animal, the share of nuclei carrying both neuronal and glial transcripts that were set aside |
+| Fig4a | `plots/fig4.py` | The rat cortex reference: UMAP of 145,128 nuclei with subclass and source study |
+| Fig4b | `plots/fig4.py` | Per library not in the reference: share of nuclei given the same subclass by the deposited model and by the model refitted without the study |
+| Fig4c | `plots/fig4.py` | UMAP of neuronal nuclei by type |
+| Fig4d | `plots/fig4.py` | Share of each of 76 fine neuronal states in unoperated (median of animals) and operated animals |
+| Fig4e | `plots/fig4.py` | Neuronal composition per animal: excitatory types as % of excitatory neurons, interneuron types as % of interneurons |
+| Fig4f | `plots/fig4.py` | UMAP of 17,319 sorted NeuN-negative nuclei by population (also used for Fig. 4g, 4i and Supplementary Fig. 4a) |
+| Fig4g | `plots/fig4.py` | Newly formed oligodendrocytes as % of the oligodendrocyte lineage per animal; nuclei for the maps are in sheet Fig4f |
+| Fig4i | `plots/fig4.py` | Microglial nuclei with Cd74 and core identity (P2ry12+Cx3cr1+Csf1r+Tmem119) counts; label per animal = 100 × sum(Cd74) / sum(core) |
+| Fig4h | `plots/fig4.py` | Arrays: mean log2 signal of Gpr17, Bcas1, Enpp6, Tcf7l2, Tns3, Itpr2, Bmp4, Neu4, Fyn, relative to the mean of the craniotomy arrays of the same week |
+| Fig4j | `plots/fig4.py` | Arrays: mean log2 signal of Cd74, RT1-Da, RT1-Db1, relative to the mean of the craniotomy arrays of the same week |
 | Fig5a | `plots/fig5.py` | One draw of the recording model around a central contact (±170 µm shown), by state of each neuron |
 | Fig5b | `plots/fig5.py` | Measured NeuN density beside the track and the model's isolated units, multi-unit crossings and background power on a central contact, % of healthy |
 | Fig5c | `plots/fig5.py` | Median amplitude of the units still detected under five ways of losing units (healthy = 1) |
@@ -79,11 +80,10 @@ All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fi
 | SuppFig4b | `plots/supp.py` | Share of nuclei set aside against glial transcripts on the animal's nuclei |
 | SuppFig4c | `plots/supp.py` | Operated minus unoperated log2 for three gene sets in retained and set-aside nuclei |
 | SuppFig5 | `plots/supp.py` | Retrained accuracy of the electrode set minus the measured-lesion run with the same seed, per seed |
-| SuppFig6b | `plots/supp.py` | Per library not in the reference: share of nuclei given the same subclass by the deposited model and by the model refitted without the study |
-| SuppFig6c | `plots/supp.py` | Source-study annotation against transferred subclass (deposited model), nuclei per pair |
-| SuppFig6d | `plots/supp.py` | Agreement with the source annotation per author type and library, for both models |
-| SuppFig6e | `plots/supp.py` | Agreement with the source annotation by bin of the two fit measures (deposited model) |
-| SuppFig6f | `plots/supp.py` | Exploratory: marker transcripts in the subclasses dividing the source study's Pyr IV type, beside the same subclasses in the other eight studies |
+| SuppFig6a | `plots/supp.py` | Source-study annotation against transferred subclass (deposited model), nuclei per pair |
+| SuppFig6b | `plots/supp.py` | Agreement with the source annotation per author type and library, for both models |
+| SuppFig6c | `plots/supp.py` | Agreement with the source annotation by bin of the two fit measures (deposited model) |
+| SuppFig6d | `plots/supp.py` | Exploratory: marker transcripts in the subclasses dividing the source study Pyr IV type, beside the same subclasses in the other eight studies |
 
 Time points are `4h`, `5d`, `2wk`, `8wk`, `18wk` after implantation and `stab_1wk` (stab without a retained device, 1 week). Units and normalisations are in the column names.
 
