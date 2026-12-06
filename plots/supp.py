@@ -56,23 +56,28 @@ def supp5():
     a.axvline(0, color='#cfcfcf', lw=.6); a.set_yticks(range(len(vs))); a.set_yticklabels(vs, fontsize=5.5); a.invert_yaxis(); a.set_xlabel('Accuracy change vs measured lesion'); a.legend(); save(f, 'SuppFig5')
 
 def supp6():
-    c = sheet('SuppFig6a').pivot_table(index='author_type', columns='atlas_subclass', values='nuclei', aggfunc='sum', fill_value=0); c = c.div(c.sum(1), axis=0)
+    d = sheet('Fig4a'); st = sorted(d.study.astype(str).unique()); cols = plt.get_cmap('tab10').colors; f, a = new(3, 3); U = d[['umap1', 'umap2']].values
+    render_categories(a, U, d.study.astype(str).values, {s: cols[i % 10] for i, s in enumerate(st)}, extent_of(U), res=600, floor=.45, gamma=.5); a.axis('off'); save(f, 'SuppFig6a')
+    b = sheet('SuppFig6b').sort_values('same_subclass_pct'); f, a = new(2.3, 2.3)
+    a.scatter(b.same_subclass_pct, range(len(b)), s=14, color=BLUE, lw=0); a.set_yticks(range(len(b))); a.set_yticklabels(b.library, fontsize=5.5)
+    a.axvline(np.average(b.same_subclass_pct, weights=b.nuclei), color=INK, lw=.6, ls='--'); a.set_xlabel('Same subclass from both models (%)'); save(f, 'SuppFig6b')
+    c = sheet('SuppFig6c').pivot_table(index='author_type', columns='atlas_subclass', values='nuclei', aggfunc='sum', fill_value=0); c = c.div(c.sum(1), axis=0)
     f, a = new(4.6, 2.8); im = a.imshow(c.values, cmap='Blues', vmin=0, vmax=1, aspect='auto'); a.set_xticks(range(c.shape[1])); a.set_xticklabels(c.columns, rotation=60, ha='right', fontsize=5.5)
-    a.set_yticks(range(c.shape[0])); a.set_yticklabels(c.index, fontsize=5.5); a.set_xlabel('Atlas subclass'); a.set_ylabel('Source annotation'); f.colorbar(im, ax=a, fraction=.03).set_label('Share of row'); save(f, 'SuppFig6a')
-    d = sheet('SuppFig6b'); ts = list(dict.fromkeys(d.author_type)); f, a = new(2.6, 2.8)
+    a.set_yticks(range(c.shape[0])); a.set_yticklabels(c.index, fontsize=5.5); a.set_xlabel('Atlas subclass'); a.set_ylabel('Source annotation'); f.colorbar(im, ax=a, fraction=.03).set_label('Share of row'); save(f, 'SuppFig6c')
+    d = sheet('SuppFig6d'); ts = list(dict.fromkeys(d.author_type)); f, a = new(2.6, 2.8)
     for k, (m, col) in enumerate(zip(dict.fromkeys(d.model), (BLUE, '#f47230'))):
         s = d[d.model == m]; off = (.17, -.17)[k]; y = s.author_type.map({t_: len(ts) - 1 - i for i, t_ in enumerate(ts)})
         a.scatter(s.agreement_pct, y + off, s=4, color=col, alpha=.45, lw=0); g = s.groupby('author_type').apply(lambda x: np.average(x.agreement_pct, weights=x.nuclei)).reindex(ts)
         a.scatter(g.values, np.arange(len(ts))[::-1] + off, s=18, color=col, edgecolor='white', lw=.5, label=m)
-    a.set_yticks(range(len(ts))); a.set_yticklabels(ts[::-1], fontsize=5.5); a.set_xlim(0, 103); a.set_xlabel('Agreement with source annotation (%)'); a.legend(fontsize=5, loc='lower left', bbox_to_anchor=(0, 1)); save(f, 'SuppFig6b')
-    e = sheet('SuppFig6c'); ms = list(dict.fromkeys(e.measure)); f, ax = plt.subplots(1, 2, figsize=(4.6, 2.1), sharey=True)
+    a.set_yticks(range(len(ts))); a.set_yticklabels(ts[::-1], fontsize=5.5); a.set_xlim(0, 103); a.set_xlabel('Agreement with source annotation (%)'); a.legend(fontsize=5, loc='lower left', bbox_to_anchor=(0, 1)); save(f, 'SuppFig6d')
+    e = sheet('SuppFig6e'); ms = list(dict.fromkeys(e.measure)); f, ax = plt.subplots(1, 2, figsize=(4.6, 2.1), sharey=True)
     for a, m in zip(ax, ms):
         s = e[e.measure == m]; a.bar(range(len(s)), s.agreement_pct, color=BLUE, width=.7); a.set_xticks(range(len(s))); a.set_xticklabels(s.bin, rotation=45, ha='right', fontsize=5); a.set_xlabel(m.capitalize(), fontsize=6)
-    ax[0].set_ylabel('Agreement (%)'); save(f, 'SuppFig6c')
-    m = sheet('SuppFig6d'); f, a = new(2.6, 2.1); keys = list(dict.fromkeys(zip(m.gene, m.subclass)))
+    ax[0].set_ylabel('Agreement (%)'); save(f, 'SuppFig6e')
+    m = sheet('SuppFig6f'); f, a = new(2.6, 2.1); keys = list(dict.fromkeys(zip(m.gene, m.subclass)))
     for k, (src, col) in enumerate(zip(dict.fromkeys(m.source), (BLUE, GREY))):
         s = m[m.source == src].set_index(['gene', 'subclass']).transcripts_per_10k.reindex(keys); a.bar(np.arange(len(keys)) + (k - .5) * .38, s.values, width=.38, color=col, label=src)
-    a.set_xticks(range(len(keys))); a.set_xticklabels([f'{g_} {s_}' for g_, s_ in keys], rotation=90, fontsize=5); a.set_ylabel('Transcripts per 10,000'); a.legend(fontsize=5); save(f, 'SuppFig6d')
+    a.set_xticks(range(len(keys))); a.set_xticklabels([f'{g_} {s_}' for g_, s_ in keys], rotation=90, fontsize=5); a.set_ylabel('Transcripts per 10,000'); a.legend(fontsize=5); save(f, 'SuppFig6f')
 
 def main():
     for fn in (supp1, supp2, supp3, supp4, supp5, supp6): fn()

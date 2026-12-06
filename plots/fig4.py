@@ -14,17 +14,17 @@ def umap(d, color_col, palette, name, s=None):
     outline_categories(a, U, c, {k: palette[k] for k in keys}, ext, res=260, sigma=3.2, level=.3, lw=.5, min_n=60)
     label_categories(a, U, c, keys, ext, fontsize=5.5); save(f, name)
 
-def fig4c(): umap(sheet('Fig4c'), 'type', NEURON, 'Fig4c')
-def fig4f(): umap(sheet('Fig4f'), 'population', GLIA, 'Fig4f', s=.15)
+def fig4b(): umap(sheet('Fig4b'), 'type', NEURON, 'Fig4b')
+def fig4e(): umap(sheet('Fig4e'), 'population', GLIA, 'Fig4e', s=.15)
 
-def fig4d():
-    d = sheet('Fig4d'); f, a = new(2.2, 2.1); xx = np.array([.05, 12])
+def fig4c():
+    d = sheet('Fig4c'); f, a = new(2.2, 2.1); xx = np.array([.05, 12])
     a.fill_between(xx, xx / 2, xx * 2, color='#eef0f3', lw=0); a.plot(xx, xx, color='#bdbdbd', lw=.6)
     a.scatter(d.unoperated_pct_of_neurons, d.operated_pct_of_neurons, s=9, c=[NEURON.get(x, '#999') for x in d.type], lw=0)
-    a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(*xx); a.set_ylim(*xx); a.set_xlabel('Unoperated (% of neurons)'); a.set_ylabel('Operated (% of neurons)'); save(f, 'Fig4d')
+    a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(*xx); a.set_ylim(*xx); a.set_xlabel('Unoperated (% of neurons)'); a.set_ylabel('Operated (% of neurons)'); save(f, 'Fig4c')
 
-def fig4e():
-    d = sheet('Fig4e'); f, a = new(3.2, 2.0); an = d.drop_duplicates('animal').sort_values('order'); off = an.condition.map({'Control': 0, 'Stab': 1, 'Implant': 2}).values
+def fig4d():
+    d = sheet('Fig4d'); f, a = new(3.2, 2.0); an = d.drop_duplicates('animal').sort_values('order'); off = an.condition.map({'Control': 0, 'Stab': 1, 'Implant': 2}).values
     x = dict(zip(an.animal, np.arange(len(an)) + off * .9))
     for cls, base in [('excitatory', 0), ('inhibitory', 51.5)]:
         g = d[d['class'] == cls]; bot = {k: base for k in x}
@@ -33,7 +33,7 @@ def fig4e():
             a.bar([x[k] for k in r.index], r.values, bottom=[bot[k] for k in r.index], width=.86, color=NEURON[t], lw=0, label=t)
             for k, v in r.items(): bot[k] += v
     a.set_xticks([np.mean([x[k] for k in an[an.condition == c].animal]) for c in ['Control', 'Stab', 'Implant']]); a.set_xticklabels(['unoperated', 'stab', 'implant'])
-    a.set_yticks([25, 76.5]); a.set_yticklabels(['excitatory', 'interneurons']); a.set_ylim(0, 101.5); a.legend(ncol=1, fontsize=4.5, bbox_to_anchor=(1, 1), loc='upper left'); save(f, 'Fig4e')
+    a.set_yticks([25, 76.5]); a.set_yticklabels(['excitatory', 'interneurons']); a.set_ylim(0, 101.5); a.legend(ncol=1, fontsize=4.5, bbox_to_anchor=(1, 1), loc='upper left'); save(f, 'Fig4d')
 
 def minis(d, flag, color, labels, name, s_bg=.1, s_fg=.6):
     f, ax = plt.subplots(2, 2, figsize=(2.6, 2.6))
@@ -42,13 +42,13 @@ def minis(d, flag, color, labels, name, s_bg=.1, s_fg=.6):
         a.set_title(f'{SLAB[an]}: {labels[an]}', fontsize=6)
     save(f, name)
 
-def fig4g():
-    d = sheet('Fig4f'); d = d[d.population.isin(['OPC', 'Newly formed', 'Mature'])]; nf = sheet('Fig4g').set_index('animal').newly_formed_pct_of_lineage
-    minis(d, lambda g: g.population == 'Newly formed', '#00a888', {a: f'{nf[a]:.1f}%' for a in SORTED}, 'Fig4g')
+def fig4f():
+    d = sheet('Fig4e'); d = d[d.population.isin(['OPC', 'Newly formed', 'Mature'])]; nf = sheet('Fig4f').set_index('animal').newly_formed_pct_of_lineage
+    minis(d, lambda g: g.population == 'Newly formed', '#00a888', {a: f'{nf[a]:.1f}%' for a in SORTED}, 'Fig4f')
 
-def fig4i():
-    d = sheet('Fig4i'); s = d.groupby('animal')[['Cd74_counts', 'core_identity_counts']].sum(); cd = 100 * s.Cd74_counts / s.core_identity_counts
-    minis(d, lambda g: g.Cd74_counts > 0, '#c0390d', {a: f'{cd[a]:.1f} Cd74/100 core' for a in SORTED}, 'Fig4i', s_bg=.6, s_fg=2)
+def fig4h():
+    d = sheet('Fig4h'); s = d.groupby('animal')[['Cd74_counts', 'core_identity_counts']].sum(); cd = 100 * s.Cd74_counts / s.core_identity_counts
+    minis(d, lambda g: g.Cd74_counts > 0, '#c0390d', {a: f'{cd[a]:.1f} Cd74/100 core' for a in SORTED}, 'Fig4h', s_bg=.6, s_fg=2)
 
 def ribbon(name, color, ylabel):
     d = sheet(name); f, a = new(); wk = [1, 2, 4, 18]; xs = np.arange(4)
@@ -65,18 +65,17 @@ ATLAS = {'L2/3 IT': '#9dc8f7', 'L2/3 IT ENTl': '#6fa9e8', 'L4/5 IT': '#519ced', 
          'Astro': '#8e6bd8', 'Oligo': '#6b7480', 'OPC': '#b39ddb', 'Microglia/PVM': '#c0622d', 'Endo': '#d4a373', 'SMC-Peri': '#a1887f', 'VLMC': '#5d4037'}
 
 def fig4a():
-    """The reference by subclass and by source study."""
-    d = sheet('Fig4a'); umap(d, 'subclass', ATLAS, 'Fig4a_subclass')
-    st = sorted(d.study.astype(str).unique()); cols = plt.get_cmap('tab10').colors; f, a = new(3, 3); U = d[['umap1', 'umap2']].values
-    render_categories(a, U, d.study.astype(str).values, {s: cols[i % 10] for i, s in enumerate(st)}, extent_of(U), res=600, floor=.45, gamma=.5); a.axis('off'); save(f, 'Fig4a_study')
-
-def fig4b():
-    b = sheet('Fig4b').sort_values('same_subclass_pct'); f, a = new(2.3, 2.3)
-    a.scatter(b.same_subclass_pct, range(len(b)), s=14, color=BLUE, lw=0); a.set_yticks(range(len(b))); a.set_yticklabels(b.library, fontsize=5.5)
-    a.axvline(np.average(b.same_subclass_pct, weights=b.nuclei), color=INK, lw=.6, ls='--'); a.set_xlabel('Same subclass from both models (%)'); save(f, 'Fig4b')
+    """The reference by subclass, and the share of nuclei per subclass."""
+    d = sheet('Fig4a'); umap(d, 'subclass', ATLAS, 'Fig4a'); n = d.subclass.value_counts().reindex([k for k in ATLAS if k in set(d.subclass)])
+    pc = 100 * n / n.sum(); f, a = new(4.2, 1.5); x0 = 0
+    for k in n.index:
+        a.barh(0, pc[k], left=x0, color=ATLAS[k], height=.6)
+        if pc[k] >= 1.6: a.text(x0 + pc[k] / 2, -.4, f'{k} {pc[k]:.0f}%', rotation=90, ha='center', va='top', fontsize=5)
+        x0 += pc[k]
+    a.set_xlim(0, 100); a.set_ylim(-3, .5); a.set_yticks([]); a.spines['left'].set_visible(False); a.set_xlabel('Share of nuclei in the reference (%)'); save(f, 'Fig4a_share')
 
 def main():
-    fig4a(); fig4b(); fig4c(); fig4d(); fig4e(); fig4f(); fig4g(); fig4i()
-    ribbon('Fig4h', '#00a888', 'Forming oligodendrocyte genes (log2)'); ribbon('Fig4j', '#c0390d', 'Class II genes (log2)')
+    fig4a(); fig4b(); fig4c(); fig4d(); fig4e(); fig4f(); fig4h()
+    ribbon('Fig4g', '#00a888', 'Forming oligodendrocyte genes (log2)'); ribbon('Fig4i', '#c0390d', 'Class II genes (log2)')
 
 if __name__ == '__main__': main()
