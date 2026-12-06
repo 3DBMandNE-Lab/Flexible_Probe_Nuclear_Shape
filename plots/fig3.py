@@ -2,6 +2,7 @@
 import numpy as np, pandas as pd, matplotlib as mpl
 from scipy.spatial import ConvexHull
 from matplotlib.colors import LinearSegmentedColormap
+from prettyumap import render_feature
 from common import sheet, new, save, zero, jitter, hexmean, WEEKS, COND, MARK, GREY, ORANGE, BLUE, INK, INK2
 import matplotlib.pyplot as plt
 
@@ -47,9 +48,10 @@ def fig3d():
     groups = [('Unoperated', 'Control', '0wk'), ('Stab, 1 wk', 'Stab', '1wk'), ('Implant, 1 wk', 'Implant', '1wk'), ('Implant, 4 wk', 'Implant', '4wk'), ('Implant, 8 wk', 'Implant', '8wk')]
     f, ax = plt.subplots(1, 5, figsize=(8, 1.9))
     for a, (lab, c, w) in zip(ax, groups):
-        a.scatter(d.umap1, d.umap2, s=.05, color='#e6e8eb', lw=0, rasterized=True)
-        g = d[(d.condition == c) & (d.duration == w)]; hexmean(a, g.umap1, g.umap2, g.Gfap_per_10k, ext, .45, SEQ)
-        fold = '' if c == 'Control' else f'\n{2 ** fo[(fo.condition == c) & (fo.duration == w)].Gfap_log2_vs_unoperated_mean.mean():.1f}× Gfap'
+        g = d[(d.condition == c) & (d.duration == w)]
+        render_feature(a, g[['umap1', 'umap2']].values, g.Gfap_per_10k.values, ext, res=110, sigma=1.4, cmap=SEQ, vmax=.45, weight_density=False, min_cells=.9, U_bg=d[['umap1', 'umap2']].values)
+        wk = int(w.rstrip('wk')); fc = 2 ** fo[(fo.condition == c) & (fo.duration == wk)].Gfap_log2_vs_unoperated_mean.mean()
+        fold = '' if c == 'Control' else f'\n{fc:.1f}× Gfap'
         a.set_title(lab + fold, fontsize=6.5); a.set_xlim(ext[:2]); a.set_ylim(ext[2:]); a.set_aspect('equal'); a.axis('off')
     save(f, 'Fig3d')
 
@@ -77,8 +79,8 @@ def fig3g():
     d = sheet('Fig3g'); u = sheet('Fig3d'); ext = (u.umap1.min() - .5, u.umap1.max() + .5, u.umap2.min() - .5, u.umap2.max() + .5)
     f, ax = plt.subplots(1, 2, figsize=(3.4, 1.9))
     for a, lab in zip(ax, ['before 11:30', 'after 13:30']):
-        a.scatter(u.umap1, u.umap2, s=.05, color='#e6e8eb', lw=0, rasterized=True); g = d[d.killed == lab]
-        hexmean(a, g.umap1, g.umap2, g.active.astype(float), ext, .3, SEQ2); a.set_title(f'{lab}\n{100 * g.active.mean():.1f}% active', fontsize=6.5)
+        g = d[d.killed == lab]
+        render_feature(a, g[['umap1', 'umap2']].values, g.active.astype(float).values, ext, res=200, sigma=2.0, cmap=SEQ2, vmax=.3, weight_density=False, min_cells=.25, U_bg=u[['umap1', 'umap2']].values); a.set_title(f'{lab}\n{100 * g.active.mean():.1f}% active', fontsize=6.5)
         a.set_xlim(ext[:2]); a.set_ylim(ext[2:]); a.set_aspect('equal'); a.axis('off')
     save(f, 'Fig3g')
 

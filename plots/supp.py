@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from common import sheet, new, save, zero, jitter, TIME, COND, MARK, GREY, BLUE, INK
 import fig3
+from prettyumap import render_categories, extent_of
 
 def supp1():
     d = sheet('SuppFig1'); f, ax = plt.subplots(2, 3, figsize=(7, 4), sharex=True)
@@ -31,8 +32,8 @@ def supp3():
     a.set_yticks(y); a.set_yticklabels(d.covariate); a.set_xlim(0, 70); a.set_xlabel('Variance explained (%)'); save(f, 'SuppFig3b')
 
 def supp4():
-    d = sheet('SuppFig4a'); f, a = new(2.6, 2.6); o = np.random.default_rng(0).permutation(len(d)); g = d.iloc[o]
-    a.scatter(g.umap1, g.umap2, s=.15, c=np.where(g.condition == 'Implant', BLUE, GREY), lw=0, rasterized=True); a.set_aspect('equal'); a.axis('off'); save(f, 'SuppFig4a')
+    d = sheet('SuppFig4a'); f, a = new(2.6, 2.6); U = d[['umap1', 'umap2']].values
+    render_categories(a, U, np.where(d.condition == 'Implant', 'Implant', 'Unoperated'), {'Unoperated': GREY, 'Implant': BLUE}, extent_of(U), res=420, floor=.45, gamma=.45); save(f, 'SuppFig4a')
     d = sheet('SuppFig4b'); f, a = new()
     for c, g in d.groupby('condition'): a.scatter(g.glial_transcripts_per_10k, 100 * g.fraction_set_aside, s=14, color=COND[c], marker=MARK[c], lw=0, label=c)
     a.set_ylim(0, 70); a.set_xlabel('Glial transcripts per 10,000'); a.set_ylabel('Nuclei set aside (%)'); a.legend(); save(f, 'SuppFig4b')

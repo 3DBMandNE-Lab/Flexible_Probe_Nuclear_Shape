@@ -1,17 +1,18 @@
 """Figure 4: neurons and glia around the probe."""
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
+from prettyumap import render_categories, outline_categories, label_categories, render_highlight, extent_of
 from common import sheet, new, save, zero, NEURON, GLIA, COND, GREY, ORANGE, BLUE, INK, INK2
 
 SORTED = ['C81', 'C82', 'I16', 'I12']; SLAB = {'C81': 'unoperated', 'C82': 'unoperated', 'I16': 'implant 1 wk', 'I12': 'implant 4 wk'}
 
-def umap(d, color_col, palette, name, s=.25):
-    f, a = new(3, 3); o = np.random.default_rng(0).permutation(len(d)); g = d.iloc[o]
-    a.scatter(g.umap1, g.umap2, s=s, c=[palette.get(x, '#d9dde3') for x in g[color_col]], lw=0, rasterized=True)
-    for k in palette:
-        q = d[d[color_col] == k]
-        if len(q): a.text(q.umap1.median(), q.umap2.median(), k, ha='center', va='center', fontsize=5.5, fontweight='bold', bbox=dict(boxstyle='round,pad=.1', fc='white', ec='none', alpha=.7))
-    a.set_aspect('equal'); a.axis('off'); save(f, name)
+def umap(d, color_col, palette, name, s=None):
+    """Density-shaded categories with smooth outlines and halo labels."""
+    f, a = new(3, 3); U = d[['umap1', 'umap2']].values; c = d[color_col].astype(str).values; ext = extent_of(U)
+    pal = {k: palette.get(k, '#d9dde3') for k in dict.fromkeys(c)}; keys = [k for k in palette if k in pal]
+    render_categories(a, U, c, pal, ext, res=600, floor=.45, gamma=.45)
+    outline_categories(a, U, c, {k: palette[k] for k in keys}, ext, res=260, sigma=3.2, level=.3, lw=.5, min_n=60)
+    label_categories(a, U, c, keys, ext, fontsize=5.5); save(f, name)
 
 def fig4a(): umap(sheet('Fig4a'), 'type', NEURON, 'Fig4a')
 def fig4d(): umap(sheet('Fig4d'), 'population', GLIA, 'Fig4d', s=.15)
@@ -37,9 +38,8 @@ def fig4c():
 def minis(d, flag, color, labels, name, s_bg=.1, s_fg=.6):
     f, ax = plt.subplots(2, 2, figsize=(2.6, 2.6))
     for a, an in zip(ax.ravel(), SORTED):
-        g = d[d.animal == an]; a.scatter(g.umap1, g.umap2, s=s_bg, color='#dfe2e6', lw=0, rasterized=True); q = g[flag(g)]
-        a.scatter(q.umap1, q.umap2, s=s_fg, color=color, lw=0, rasterized=True); a.set_title(f'{SLAB[an]}: {labels[an]}', fontsize=6)
-        a.set_xticks([]); a.set_yticks([]); a.set_aspect('equal')
+        g = d[d.animal == an]; render_highlight(a, g[['umap1', 'umap2']].values, flag(g).values, color, extent_of(d[['umap1', 'umap2']].values), res=150)
+        a.set_title(f'{SLAB[an]}: {labels[an]}', fontsize=6)
     save(f, name)
 
 def fig4e():
