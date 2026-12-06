@@ -65,14 +65,16 @@ ATLAS = {'L2/3 IT': '#9dc8f7', 'L2/3 IT ENTl': '#6fa9e8', 'L4/5 IT': '#519ced', 
          'Astro': '#8e6bd8', 'Oligo': '#6b7480', 'OPC': '#b39ddb', 'Microglia/PVM': '#c0622d', 'Endo': '#d4a373', 'SMC-Peri': '#a1887f', 'VLMC': '#5d4037'}
 
 def fig4a():
-    """The reference by subclass, and the share of nuclei per subclass."""
+    """The reference by subclass, and subclasses as a share of each class."""
     d = sheet('Fig4a'); umap(d, 'subclass', ATLAS, 'Fig4a'); n = d.subclass.value_counts().reindex([k for k in ATLAS if k in set(d.subclass)])
-    pc = 100 * n / n.sum(); f, a = new(4.2, 1.5); x0 = 0
-    for k in n.index:
-        a.barh(0, pc[k], left=x0, color=ATLAS[k], height=.6)
-        if pc[k] >= 1.6: a.text(x0 + pc[k] / 2, -.4, f'{k} {pc[k]:.0f}%', rotation=90, ha='center', va='top', fontsize=5)
-        x0 += pc[k]
-    a.set_xlim(0, 100); a.set_ylim(-3, .5); a.set_yticks([]); a.spines['left'].set_visible(False); a.set_xlabel('Share of nuclei in the reference (%)'); save(f, 'Fig4a_share')
+    ks = list(n.index); f, a = new(4.2, 1.9)
+    for r, (lab, sl) in enumerate([('Glutamatergic', ks[:10]), ('GABAergic', ks[10:15]), ('Non-neuronal', ks[15:])]):
+        pc = 100 * n[sl] / n[sl].sum(); x0 = 0
+        for k in sl:
+            a.barh(-r, pc[k], left=x0, color=ATLAS[k], height=.55)
+            if pc[k] >= 5.5: a.text(x0 + pc[k] / 2, -r, f'{k}\n{pc[k]:.0f}%', ha='center', va='center', fontsize=4.5, color='white')
+            x0 += pc[k]
+    a.set_yticks([0, -1, -2]); a.set_yticklabels(['Glutamatergic', 'GABAergic', 'Non-neuronal']); a.set_xlim(0, 100); a.set_xlabel('Share of the class (%)'); save(f, 'Fig4a_share')
 
 def main():
     fig4a(); fig4b(); fig4c(); fig4d(); fig4e(); fig4f(); fig4h()
