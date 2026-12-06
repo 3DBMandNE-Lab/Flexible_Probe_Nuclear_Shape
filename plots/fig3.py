@@ -1,0 +1,88 @@
+"""Figure 3: the transcriptional response to penetration and implantation, and its confounds."""
+import numpy as np, pandas as pd, matplotlib as mpl
+from scipy.spatial import ConvexHull
+from matplotlib.colors import LinearSegmentedColormap
+from common import sheet, new, save, zero, jitter, hexmean, WEEKS, COND, MARK, GREY, ORANGE, BLUE, INK, INK2
+import matplotlib.pyplot as plt
+
+def fig3a(name='Fig3a'):
+    d = sheet(name); f, a = new(3.2, 3.0); d['wk'] = d.weeks.fillna(-1).astype(int); cr = d[d.arm == 'Craniotomy']
+    hp = cr[['axis1', 'axis2']].values; hu = ConvexHull(hp); a.fill(hp[hu.vertices, 0], hp[hu.vertices, 1], color='#eceff3', lw=0, zorder=0)
+    g = d[d.arm == 'Control']; a.scatter(g.axis1, g.axis2, s=16, marker='D', color=GREY, lw=0, label='unoperated')
+    g = d[d.arm == 'Stab']; a.scatter(g.axis1, g.axis2, s=18, marker='s', color=ORANGE, lw=0, label='stab, 1 wk')
+    for w in [0, 1, 2, 4, 18]:
+        g = cr[cr.wk == w]; a.scatter(g.axis1, g.axis2, s=16, fc='white', ec=WEEKS[w], lw=.9)
+        g = d[(d.arm == 'Implant') & (d.wk == w)]; a.scatter(g.axis1, g.axis2, s=18, color=WEEKS[w], lw=0, label=f'implant {w} wk' if w else 'implant 4 h')
+    m = d[d.arm == 'Implant'].groupby('wk')[['axis1', 'axis2']].mean().loc[[0, 1, 2, 4, 18]]
+    a.plot(m.axis1, m.axis2, color=INK, lw=.8, zorder=1)
+    a.set_xticks([]); a.set_yticks([])
+    a.set_xlabel(f'Axis 1 ({d.axis1_variance_pct.iloc[0]:.0f}%)'); a.set_ylabel(f'Axis 2 ({d.axis2_variance_pct.iloc[0]:.0f}%)'); a.legend(fontsize=5, loc='upper right')
+    save(f, name)
+
+def fig3b():
+    d = sheet('Fig3b'); f, a = new(); xs = {1: 0, 2: 1, 4: 2, 18: 3}
+    for w in xs:  # grey: range of the craniotomy arrays of the same week
+        cr = d[(d.arm == 'craniotomy') & (d.weeks == w)].programme_pct_of_1wk
+        a.add_patch(plt.Rectangle((xs[w] - .28, cr.min()), .56, cr.max() - cr.min(), fc='#e3e6ea', ec='none', zorder=0))
+    im = d[d.arm == 'implant']
+    for w in xs:
+        v = im[im.weeks == w].programme_pct_of_1wk.values; a.scatter(jitter(xs[w], len(v)), v, s=9, color=WEEKS[w], lw=0, zorder=3)
+    mm = im.groupby('weeks').programme_pct_of_1wk.mean(); a.plot(range(4), mm.loc[list(xs)], color=INK, lw=.9)
+    for w in xs: a.text(xs[w], mm[w] + 14, f'{mm[w]:.0f}%', ha='center', fontsize=6, color=INK2)
+    zero(a); a.set_xticks(range(4)); a.set_xticklabels(['1 wk', '2 wk', '4 wk', '18 wk']); a.set_xlim(-.4, 3.4); a.set_ylim(-20, 140)
+    a.set_ylabel('Programme (% of 1 week)'); save(f, 'Fig3b')
+
+def fig3c():
+    d = sheet('Fig3c'); f, a = new(2.2, 2.2)
+    for k, r in d.iterrows():
+        a.plot([r.log2FC_18wk, r.log2FC_1wk], [k, k], color='#d6d9de', lw=2, solid_capstyle='round')
+        a.scatter([r.log2FC_1wk], [k], s=12, color=WEEKS[1], lw=0, label='1 wk' if k == 0 else None); a.scatter([r.log2FC_18wk], [k], s=12, color=WEEKS[18], lw=0, label='18 wk' if k == 0 else None)
+    a.set_yticks(range(len(d))); a.set_yticklabels(d.gene, style='italic'); a.axvline(0, color='#c9c9c9', lw=.6); a.set_xlabel('log2 vs same-week craniotomy'); a.legend(); save(f, 'Fig3c')
+
+SEQ = LinearSegmentedColormap.from_list('s', ['#f1efe9', '#f7c59f', '#f08a4b', '#c8461a', '#7a1f05'])
+SEQ2 = LinearSegmentedColormap.from_list('s2', ['#eef2f8', '#9ec3ee', '#3f86da', '#14478f'])
+
+def fig3d():
+    d = sheet('Fig3d'); fo = sheet('Fig3d_fold'); ext = (d.umap1.min() - .5, d.umap1.max() + .5, d.umap2.min() - .5, d.umap2.max() + .5)
+    groups = [('Unoperated', 'Control', '0wk'), ('Stab, 1 wk', 'Stab', '1wk'), ('Implant, 1 wk', 'Implant', '1wk'), ('Implant, 4 wk', 'Implant', '4wk'), ('Implant, 8 wk', 'Implant', '8wk')]
+    f, ax = plt.subplots(1, 5, figsize=(8, 1.9))
+    for a, (lab, c, w) in zip(ax, groups):
+        a.scatter(d.umap1, d.umap2, s=.05, color='#e6e8eb', lw=0, rasterized=True)
+        g = d[(d.condition == c) & (d.duration == w)]; hexmean(a, g.umap1, g.umap2, g.Gfap_per_10k, ext, .45, SEQ)
+        fold = '' if c == 'Control' else f'\n{2 ** fo[(fo.condition == c) & (fo.duration == w)].Gfap_log2_vs_unoperated_mean.mean():.1f}× Gfap'
+        a.set_title(lab + fold, fontsize=6.5); a.set_xlim(ext[:2]); a.set_ylim(ext[2:]); a.set_aspect('equal'); a.axis('off')
+    save(f, 'Fig3d')
+
+def cosfit(t, y):
+    X = np.c_[np.ones(len(t)), np.cos(2 * np.pi * t / 24), np.sin(2 * np.pi * t / 24)]; return np.linalg.lstsq(X, y, rcond=None)[0]
+def cosv(b, t): return b[0] + b[1] * np.cos(2 * np.pi * t / 24) + b[2] * np.sin(2 * np.pi * t / 24)
+
+def fig3e():
+    d = sheet('Fig3e'); f, a = new(); tt = np.linspace(0, 24, 241); win = (tt >= d.hour_of_death.min()) & (tt <= d.hour_of_death.max())
+    a.axvspan(d.hour_of_death.min(), d.hour_of_death.max(), color='#eef0f3', lw=0)
+    for col, cc, lab in [('day_genes_z', '#c0390d', 'day genes'), ('night_genes_z', '#0f4a96', 'night genes')]:
+        b = cosfit(d.hour_of_death.values, d[col].values); y = cosv(b, tt); a.plot(tt[win], y[win], color=cc, lw=1.1, label=lab); a.plot(tt, y, color=cc, lw=.6, ls=(0, (2, 2)))
+        for c_, g in d.groupby('condition'): a.scatter(g.hour_of_death, g[col], s=8, marker=MARK[c_], color=cc, lw=0, alpha=.85)
+    a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Clock genes (z)'); a.set_ylim(-2.2, 2.2); a.legend(); save(f, 'Fig3e')
+
+def fig3f():
+    d = sheet('Fig3f'); f, a = new(); tt = np.linspace(0, 24, 241); win = (tt >= d.hour_of_death.min()) & (tt <= d.hour_of_death.max())
+    a.axvspan(d.hour_of_death.min(), d.hour_of_death.max(), color='#eef0f3', lw=0)
+    b = cosfit(d.hour_of_death.values, np.log(d.active_excitatory_pct.values)); y = np.exp(cosv(b, tt)); a.plot(tt[win], y[win], color=INK, lw=1.1); a.plot(tt, y, color=INK, lw=.6, ls=(0, (2, 2)))
+    for c_, g in d.groupby('condition'): a.scatter(g.hour_of_death, g.active_excitatory_pct, s=12, marker=MARK[c_], color=COND[c_], lw=0, label=c_)
+    a.set_yscale('log'); a.set_yticks([.3, 1, 3, 10, 30]); a.set_yticklabels(['0.3', '1', '3', '10', '30']); a.set_ylim(.2, 60); a.minorticks_off()
+    a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Active excitatory neurons (%)'); a.legend(); save(f, 'Fig3f')
+
+def fig3g():
+    d = sheet('Fig3g'); u = sheet('Fig3d'); ext = (u.umap1.min() - .5, u.umap1.max() + .5, u.umap2.min() - .5, u.umap2.max() + .5)
+    f, ax = plt.subplots(1, 2, figsize=(3.4, 1.9))
+    for a, lab in zip(ax, ['before 11:30', 'after 13:30']):
+        a.scatter(u.umap1, u.umap2, s=.05, color='#e6e8eb', lw=0, rasterized=True); g = d[d.killed == lab]
+        hexmean(a, g.umap1, g.umap2, g.active.astype(float), ext, .3, SEQ2); a.set_title(f'{lab}\n{100 * g.active.mean():.1f}% active', fontsize=6.5)
+        a.set_xlim(ext[:2]); a.set_ylim(ext[2:]); a.set_aspect('equal'); a.axis('off')
+    save(f, 'Fig3g')
+
+def main():
+    for fn in (fig3a, fig3b, fig3c, fig3d, fig3e, fig3f, fig3g): fn()
+
+if __name__ == '__main__': main()
