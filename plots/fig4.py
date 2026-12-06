@@ -65,16 +65,8 @@ ATLAS = {'L2/3 IT': '#9dc8f7', 'L2/3 IT ENTl': '#6fa9e8', 'L4/5 IT': '#519ced', 
          'Astro': '#8e6bd8', 'Oligo': '#6b7480', 'OPC': '#b39ddb', 'Microglia/PVM': '#c0622d', 'Endo': '#d4a373', 'SMC-Peri': '#a1887f', 'VLMC': '#5d4037'}
 
 def fig4a():
-    """The reference by subclass, and subclasses as a share of each class."""
-    d = sheet('Fig4a'); umap(d, 'subclass', ATLAS, 'Fig4a'); n = d.subclass.value_counts().reindex([k for k in ATLAS if k in set(d.subclass)])
-    ks = list(n.index); f, a = new(3.0, 3.0)
-    for c, (lab, sl) in enumerate([('Glutamatergic', ks[:10]), ('GABAergic', ks[10:15]), ('Non-neuronal', ks[15:])]):
-        pc = 100 * n[sl] / n[sl].sum(); y0 = 100
-        for k in sl:
-            a.bar(c, pc[k], bottom=y0 - pc[k], color=ATLAS[k], width=.35, edgecolor='white', lw=.3)
-            if pc[k] >= 3.2: a.text(c + .22, y0 - pc[k] / 2, f'{k} {pc[k]:.0f}', fontsize=4.5, va='center')
-            y0 -= pc[k]
-    a.set_xticks([0, 1, 2]); a.set_xticklabels(['Glutamatergic', 'GABAergic', 'Non-neuronal']); a.set_xlim(-.3, 2.9); a.set_ylabel('Share of the class (%)'); save(f, 'Fig4a_share')
+    """The reference by subclass."""
+    umap(sheet('Fig4a'), 'subclass', ATLAS, 'Fig4a')
 
 def main():
     fig4a(); fig4b(); fig4c(); fig4d(); fig4e(); fig4f(); fig4h()
