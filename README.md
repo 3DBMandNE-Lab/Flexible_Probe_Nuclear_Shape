@@ -1,4 +1,4 @@
-# Flexible cortical probes alter neuronal nuclear shape and leave a persistent glial signature
+# Neuronal density and nuclear shape diverge at the cortex–implant interface
 
 Companion repository to the manuscript by Töykkälä, Mohammed, Ravi, Scholten, Meng, Hofmann and Joseph (2026).
 
