@@ -35,14 +35,14 @@ def fig5d():
         a.plot([i, i], [r.range_low_pct, r.range_high_pct], color=TIME[tp], lw=3, alpha=.35, solid_capstyle='round'); a.scatter([i], [r.units_change_pct], s=16, color=TIME[tp], ec='white', lw=.4, zorder=3)
     zero(a); a.set_xticks(range(len(od))); a.set_xticklabels([s for o, s in zip(ORDER, SHORT) if o != '4h']); a.set_ylim(-28, 15); a.set_ylabel('Change in isolated units (%)'); save(f, 'Fig5d')
 
-def fig5e():
-    d = sheet('Fig5e'); f, a = new(); r = d[d.series.str.startswith('recorded')]; m = d[d.series == 'model']
+def fig5f():
+    d = sheet('Fig5f'); f, a = new(); r = d[d.series.str.startswith('recorded')]; m = d[d.series == 'model']
     a.plot(r.weeks, r.units_relative_to_week1, color='#2E9C8F', marker='o', ms=3, lw=1.1, label='recorded')
     a.errorbar(m.weeks, m.units_relative_to_week1, yerr=m.sd, fmt='s', ms=4, color=INK, ecolor='#B5B5B5', elinewidth=.6, label='model')
-    zero(a, 1); a.set_xlim(0, 19); a.set_ylim(.8, 1.75); a.set_xlabel('Weeks'); a.set_ylabel('Units (× week 1)'); a.legend(); save(f, 'Fig5e')
+    zero(a, 1); a.set_xlim(0, 19); a.set_ylim(.8, 1.75); a.set_xlabel('Weeks'); a.set_ylabel('Units (× week 1)'); a.legend(); save(f, 'Fig5f')
 
-def fig5f():
-    d = sheet('Fig5f'); f, a = new(); lags = ['1-2 d', '8-21 d', '22-90 d']; rng = np.random.default_rng(1)
+def fig5g():
+    d = sheet('Fig5g'); f, a = new(); lags = ['1-2 d', '8-21 d', '22-90 d']; rng = np.random.default_rng(1)
     for off, (q, c, mk) in zip([-.17, .17], [('units per electrode', '#5B2A86', 'o'), ('unit amplitude', '#9A9A9A', 'D')]):
         gm = []
         for i, lag in enumerate(lags):
@@ -50,12 +50,12 @@ def fig5f():
             a.scatter(i + off + rng.uniform(-.05, .05, len(v)), v, s=5, marker=mk, color=c, alpha=.5, lw=0); gm.append(np.log2(g[g.level == 'geometric mean'].ratio_to_days_3_7.iloc[0]))
         a.plot(np.arange(3) + off, gm, color=c, marker=mk, ms=3.5, lw=1.1, label=q)
     zero(a); a.set_yticks([-2, -1, 0, 1, 2]); a.set_yticklabels(['¼', '½', '1', '2', '4']); a.set_xticks(range(3)); a.set_xticklabels(['1–2', '8–21', '22–90'])
-    a.set_xlabel('Days after implantation'); a.set_ylabel('× days 3–7'); a.legend(); save(f, 'Fig5f')
+    a.set_xlabel('Days after implantation'); a.set_ylabel('× days 3–7'); a.legend(); save(f, 'Fig5g')
 
-def fig5g():
-    d = sheet('Fig5g'); f, a = new(2.1, 2.1); a.plot([.1, .62], [.1, .62], color='#B5B5B5', lw=.6)
+def fig5e():
+    d = sheet('Fig5e'); f, a = new(2.1, 2.1); a.plot([.1, .62], [.1, .62], color='#B5B5B5', lw=.6)
     a.scatter(d.healthy_thinned_accuracy, d.lesioned_accuracy, s=5, color='#5B2A86', alpha=.5, lw=0)
-    a.set_xlim(.1, .62); a.set_ylim(.1, .62); a.set_xlabel('Healthy, thinned to the same number'); a.set_ylabel('Lesioned'); save(f, 'Fig5g')
+    a.set_xlim(.1, .62); a.set_ylim(.1, .62); a.set_xlabel('Healthy, thinned to the same number'); a.set_ylabel('Lesioned'); save(f, 'Fig5e')
 
 def main():
     for fn in (fig5a, fig5b, fig5c, fig5d, fig5e, fig5f, fig5g): fn()

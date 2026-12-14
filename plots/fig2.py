@@ -26,10 +26,10 @@ def fig2d():
     zero(a); a.axvline(300, color='#B5B5B5', lw=.6, ls=':'); a.set_xlim(0, 700); a.set_ylim(-16, 3)
     a.set_xlabel('Distance from the wall (µm)'); a.set_ylabel('Short axis (%)'); a.legend(); save(f, 'Fig2d')
 
-def fig2e():
-    d = sheet('Fig2e'); f, a = new(1.8, 1.9)
+def fig2g():
+    d = sheet('Fig2g'); f, a = new(1.8, 1.9)
     for _, r in d.iterrows(): a.plot([0, 1], [r.probe_6um_pct, r.probe_12_50um_pct], color=TIME[r.time_point], lw=.8, marker='o', ms=3)
-    zero(a); a.set_xticks([0, 1]); a.set_xticklabels(['6 µm', '12–50 µm']); a.set_xlim(-.35, 1.35); a.set_ylabel('Short axis, 100–300 µm (%)'); save(f, 'Fig2e')
+    zero(a); a.set_xticks([0, 1]); a.set_xticklabels(['6 µm', '12–50 µm']); a.set_xlim(-.35, 1.35); a.set_ylabel('Short axis, 100–300 µm (%)'); save(f, 'Fig2g')
 
 def fig2f():
     d = sheet('Fig2f'); f, a = new(1.8, 1.9); sd = d.chance_sd.iloc[0]; a.axhspan(-2 * sd, 2 * sd, color='#EDEDED', lw=0)
@@ -37,12 +37,12 @@ def fig2f():
     zero(a); a.set_xticks([0, 1]); a.set_xticklabels(['0–100 µm', '100–300 µm']); a.set_xlim(-.35, 1.35); a.set_ylim(-.55, .45)
     a.set_ylabel('Orientation (− parallel, + radial)'); save(f, 'Fig2f')
 
-def fig2g():
-    d = sheet('Fig2g'); f, a = new()
+def fig2e():
+    d = sheet('Fig2e'); f, a = new()
     for tp in IMPL:
         g = d[d.time_point == tp]; a.plot(g.distance_um, g.short_axis_change_pct, color=TIME[tp], lw=1.1, label=tp)
     zero(a); a.axvline(300, color='#B5B5B5', lw=.6, ls=':'); a.set_xlim(0, 700); a.set_ylim(-20, 3)
-    a.set_xlabel('Distance from the wall (µm)'); a.set_ylabel('Short axis, 12–50 µm probes (%)'); a.legend(); save(f, 'Fig2g')
+    a.set_xlabel('Distance from the wall (µm)'); a.set_ylabel('Short axis, 12–50 µm probes (%)'); a.legend(); save(f, 'Fig2e')
 
 def fig2h():
     d = sheet('Fig2h'); f, a = new(1.8, 1.9); b = d.chance_band_pct.iloc[0]; a.axhspan(-b, b, color='#EDEDED', lw=0)

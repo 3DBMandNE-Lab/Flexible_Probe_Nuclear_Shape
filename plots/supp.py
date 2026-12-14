@@ -32,55 +32,47 @@ def supp3():
     a.barh(y, d.shuffled_95th_percentile * 100, height=.6, color='#EDEDED', lw=0); a.scatter(d.variance_explained * 100, y, s=14, color=[PURPLE if p < .05 else GREY for p in d.p_value], zorder=3, lw=0)
     a.set_yticks(y); a.set_yticklabels(d.covariate); a.set_xlim(0, 70); a.set_xlabel('Variance explained (%)'); save(f, 'SuppFig3b')
 
-def supp4():
-    d = sheet('SuppFig4a'); f, a = new(2.6, 2.6); U = d[['umap1', 'umap2']].values
-    render_categories(a, U, np.where(d.condition == 'Implant', 'Implant', 'Unoperated'), {'Unoperated': GREY, 'Implant': PURPLE}, extent_of(U), res=420, floor=.45, gamma=.45); save(f, 'SuppFig4a')
-    d = sheet('SuppFig4b'); f, a = new()
+def supp5():
+    d = sheet('SuppFig5c'); f, a = new(2.6, 2.6); U = d[['umap1', 'umap2']].values
+    render_categories(a, U, np.where(d.condition == 'Implant', 'Implant', 'Unoperated'), {'Unoperated': GREY, 'Implant': PURPLE}, extent_of(U), res=420, floor=.45, gamma=.45); save(f, 'SuppFig5c')
+    d = sheet('SuppFig5a'); f, a = new()
     for c, g in d.groupby('condition'): a.scatter(g.glial_transcripts_per_10k, 100 * g.fraction_set_aside, s=14, color=COND[c], marker=MARK[c], lw=0, label=c)
-    a.set_ylim(0, 70); a.set_xlabel('Glial transcripts per 10,000'); a.set_ylabel('Nuclei set aside (%)'); a.legend(); save(f, 'SuppFig4b')
-    d = sheet('SuppFig4c'); f, a = new(2.8, 2.0); x = 0; xt = []
+    a.set_ylim(0, 70); a.set_xlabel('Glial transcripts per 10,000'); a.set_ylabel('Nuclei set aside (%)'); a.legend(); save(f, 'SuppFig5a')
+    d = sheet('SuppFig5b'); f, a = new(2.8, 2.0); x = 0; xt = []
     for mod in d.module.unique():
         for j, (nu, c) in enumerate([('retained', PURPLE), ('excluded', '#D4654A')]):
             r = d[(d.module == mod) & (d.nuclei == nu)].iloc[0]
             a.bar(x + j * .8, 2 * r.random_set_95pct_halfwidth, bottom=-r.random_set_95pct_halfwidth, width=.6, color='#EDEDED', lw=0)
             a.scatter([x + j * .8 - .13], [r.log2_1wk], s=12, color=c, lw=0); a.scatter([x + j * .8 + .13], [r.log2_4_12wk], s=12, fc='white', ec=c, lw=.8)
         xt.append(x + .4); x += 2.2
-    zero(a); a.set_xticks(xt); a.set_xticklabels([m.replace(' ', '\n', 1) for m in d.module.unique()], fontsize=5.5); a.set_ylabel('Operated − unoperated (log2)'); save(f, 'SuppFig4c')
+    zero(a); a.set_xticks(xt); a.set_xticklabels([m.replace(' ', '\n', 1) for m in d.module.unique()], fontsize=5.5); a.set_ylabel('Operated − unoperated (log2)'); save(f, 'SuppFig5b')
 
-def supp5():
-    d = sheet('SuppFig5'); vs = list(dict.fromkeys(d.variant)); f, a = new(3.6, 2.3)
+def supp6():
+    d = sheet('SuppFig6'); vs = list(dict.fromkeys(d.variant)); f, a = new(3.6, 2.3)
     for i, v in enumerate(vs):
         for j, (tp, c) in enumerate([('8wk', TIME['8wk']), ('18wk', TIME['18wk'])]):
             x = d[(d.variant == v) & (d.time_point == tp)].accuracy_minus_measured_lesion.values; y = i + (j - .5) * .3
             ci = t_dist.ppf(0.975, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x))   # t interval: 8 wiring seeds; a.scatter(x, np.full(len(x), y), s=5, color=c, alpha=.6, lw=0); a.plot([x.mean() - ci, x.mean() + ci], [y, y], color=c, lw=1.2)
             a.scatter([x.mean()], [y], s=14, color=c, lw=0, label=tp if i == 0 else None)
-    a.axvline(0, color='#B5B5B5', lw=.6); a.set_yticks(range(len(vs))); a.set_yticklabels(vs, fontsize=5.5); a.invert_yaxis(); a.set_xlabel('Accuracy change vs measured lesion'); a.legend(); save(f, 'SuppFig5')
+    a.axvline(0, color='#B5B5B5', lw=.6); a.set_yticks(range(len(vs))); a.set_yticklabels(vs, fontsize=5.5); a.invert_yaxis(); a.set_xlabel('Accuracy change vs measured lesion'); a.legend(); save(f, 'SuppFig6')
 
-def supp6():
+def supp4():
     d = sheet('Fig4a'); st = sorted(d.study.astype(str).unique()); cols = plt.get_cmap('tab10').colors; f, a = new(3, 3); U = d[['umap1', 'umap2']].values
-    render_categories(a, U, d.study.astype(str).values, {s: cols[i % 10] for i, s in enumerate(st)}, extent_of(U), res=600, floor=.45, gamma=.5); a.axis('off'); save(f, 'SuppFig6a')
-    b = sheet('SuppFig6b').sort_values('same_subclass_pct'); f, a = new(2.3, 2.3)
+    render_categories(a, U, d.study.astype(str).values, {s: cols[i % 10] for i, s in enumerate(st)}, extent_of(U), res=600, floor=.45, gamma=.5); a.axis('off'); save(f, 'SuppFig4a')
+    b = sheet('SuppFig4b').sort_values('same_subclass_pct'); f, a = new(2.3, 2.3)
     a.scatter(b.same_subclass_pct, range(len(b)), s=14, color=PURPLE, lw=0); a.set_yticks(range(len(b))); a.set_yticklabels(b.library, fontsize=5.5)
-    a.axvline(np.average(b.same_subclass_pct, weights=b.nuclei), color=INK, lw=.6, ls='--'); a.set_xlabel('Same subclass from both models (%)'); save(f, 'SuppFig6b')
-    c = sheet('SuppFig6c').pivot_table(index='author_type', columns='atlas_subclass', values='nuclei', aggfunc='sum', fill_value=0); c = c.div(c.sum(1), axis=0)
+    a.axvline(np.average(b.same_subclass_pct, weights=b.nuclei), color=INK, lw=.6, ls='--'); a.set_xlabel('Same subclass from both models (%)'); save(f, 'SuppFig4b')
+    c = sheet('SuppFig4c').pivot_table(index='author_type', columns='atlas_subclass', values='nuclei', aggfunc='sum', fill_value=0); c = c.div(c.sum(1), axis=0)
     f, a = new(4.6, 2.8); im = a.imshow(c.values, cmap='Blues', vmin=0, vmax=1, aspect='auto'); a.set_xticks(range(c.shape[1])); a.set_xticklabels(c.columns, rotation=60, ha='right', fontsize=5.5)
-    a.set_yticks(range(c.shape[0])); a.set_yticklabels(c.index, fontsize=5.5); a.set_xlabel('Atlas subclass'); a.set_ylabel('Source annotation'); f.colorbar(im, ax=a, fraction=.03).set_label('Share of row'); save(f, 'SuppFig6c')
-    d = sheet('SuppFig6d'); ts = list(dict.fromkeys(d.author_type)); f, a = new(2.6, 2.8)
+    a.set_yticks(range(c.shape[0])); a.set_yticklabels(c.index, fontsize=5.5); a.set_xlabel('Atlas subclass'); a.set_ylabel('Source annotation'); f.colorbar(im, ax=a, fraction=.03).set_label('Share of row'); save(f, 'SuppFig4c')
+    d = sheet('SuppFig4d'); ts = list(dict.fromkeys(d.author_type)); f, a = new(2.6, 2.8)
     for k, (m, col) in enumerate(zip(dict.fromkeys(d.model), (PURPLE, '#D4654A'))):
         s = d[d.model == m]; off = (.17, -.17)[k]; y = s.author_type.map({t_: len(ts) - 1 - i for i, t_ in enumerate(ts)})
         a.scatter(s.agreement_pct, y + off, s=4, color=col, alpha=.45, lw=0); g = s.groupby('author_type').apply(lambda x: np.average(x.agreement_pct, weights=x.nuclei)).reindex(ts)
         a.scatter(g.values, np.arange(len(ts))[::-1] + off, s=18, color=col, edgecolor='white', lw=.5, label=m)
-    a.set_yticks(range(len(ts))); a.set_yticklabels(ts[::-1], fontsize=5.5); a.set_xlim(0, 103); a.set_xlabel('Agreement with source annotation (%)'); a.legend(fontsize=5, loc='lower left', bbox_to_anchor=(0, 1)); save(f, 'SuppFig6d')
-    e = sheet('SuppFig6e'); ms = list(dict.fromkeys(e.measure)); f, ax = plt.subplots(1, 2, figsize=(4.6, 2.1), sharey=True)
-    for a, m in zip(ax, ms):
-        s = e[e.measure == m]; a.bar(range(len(s)), s.agreement_pct, color=PURPLE, width=.7); a.set_xticks(range(len(s))); a.set_xticklabels(s.bin, rotation=45, ha='right', fontsize=5); a.set_xlabel(m.capitalize(), fontsize=6)
-    ax[0].set_ylabel('Agreement (%)'); save(f, 'SuppFig6e')
-    m = sheet('SuppFig6f'); f, a = new(2.6, 2.1); keys = list(dict.fromkeys(zip(m.gene, m.subclass)))
-    for k, (src, col) in enumerate(zip(dict.fromkeys(m.source), (PURPLE, GREY))):
-        s = m[m.source == src].set_index(['gene', 'subclass']).transcripts_per_10k.reindex(keys); a.bar(np.arange(len(keys)) + (k - .5) * .38, s.values, width=.38, color=col, label=src)
-    a.set_xticks(range(len(keys))); a.set_xticklabels([f'{g_} {s_}' for g_, s_ in keys], rotation=90, fontsize=5); a.set_ylabel('Transcripts per 10,000'); a.legend(fontsize=5); save(f, 'SuppFig6f')
+    a.set_yticks(range(len(ts))); a.set_yticklabels(ts[::-1], fontsize=5.5); a.set_xlim(0, 103); a.set_xlabel('Agreement with source annotation (%)'); a.legend(fontsize=5, loc='lower left', bbox_to_anchor=(0, 1)); save(f, 'SuppFig4d')
 
 def main():
-    for fn in (supp1, supp2, supp3, supp4, supp5, supp6): fn()
+    for fn in (supp1, supp2, supp3, fig3.supp3c, fig3.supp3d, fig3.supp3e, supp4, supp5, supp6): fn()
 
 if __name__ == '__main__': main()

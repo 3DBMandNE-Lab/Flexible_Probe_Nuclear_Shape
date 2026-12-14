@@ -1,4 +1,4 @@
-"""Figure 3: the transcriptional response to penetration and implantation, and its confounds."""
+"""Figure 3: the transcriptional response to penetration and implantation. Also holds the hour-of-death plots of Supplementary Fig. 3c–e (called from supp.py)."""
 import numpy as np, pandas as pd, matplotlib as mpl
 from scipy.spatial import ConvexHull
 from matplotlib.colors import LinearSegmentedColormap
@@ -59,32 +59,32 @@ def cosfit(t, y):
     X = np.c_[np.ones(len(t)), np.cos(2 * np.pi * t / 24), np.sin(2 * np.pi * t / 24)]; return np.linalg.lstsq(X, y, rcond=None)[0]
 def cosv(b, t): return b[0] + b[1] * np.cos(2 * np.pi * t / 24) + b[2] * np.sin(2 * np.pi * t / 24)
 
-def fig3e():
-    d = sheet('Fig3e'); f, a = new(); tt = np.linspace(0, 24, 241); win = (tt >= d.hour_of_death.min()) & (tt <= d.hour_of_death.max())
+def supp3c():
+    d = sheet('SuppFig3c'); f, a = new(); tt = np.linspace(0, 24, 241); win = (tt >= d.hour_of_death.min()) & (tt <= d.hour_of_death.max())
     a.axvspan(d.hour_of_death.min(), d.hour_of_death.max(), color='#EDEDED', lw=0)
     for col, cc, lab in [('day_genes_z', '#D4654A', 'day genes'), ('night_genes_z', '#173F52', 'night genes')]:
         b = cosfit(d.hour_of_death.values, d[col].values); y = cosv(b, tt); a.plot(tt[win], y[win], color=cc, lw=1.1, label=lab); a.plot(tt, y, color=cc, lw=.6, ls=(0, (2, 2)))
         for c_, g in d.groupby('condition'): a.scatter(g.hour_of_death, g[col], s=8, marker=MARK[c_], color=cc, lw=0, alpha=.85)
-    a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Clock genes (z)'); a.set_ylim(-2.2, 2.2); a.legend(); save(f, 'Fig3e')
+    a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Clock genes (z)'); a.set_ylim(-2.2, 2.2); a.legend(); save(f, 'SuppFig3c')
 
-def fig3f():
-    d = sheet('Fig3f'); f, a = new(); tt = np.linspace(0, 24, 241); win = (tt >= d.hour_of_death.min()) & (tt <= d.hour_of_death.max())
+def supp3d():
+    d = sheet('SuppFig3d'); f, a = new(); tt = np.linspace(0, 24, 241); win = (tt >= d.hour_of_death.min()) & (tt <= d.hour_of_death.max())
     a.axvspan(d.hour_of_death.min(), d.hour_of_death.max(), color='#EDEDED', lw=0)
     b = cosfit(d.hour_of_death.values, np.log(d.active_excitatory_pct.values)); y = np.exp(cosv(b, tt)); a.plot(tt[win], y[win], color=INK, lw=1.1); a.plot(tt, y, color=INK, lw=.6, ls=(0, (2, 2)))
     for c_, g in d.groupby('condition'): a.scatter(g.hour_of_death, g.active_excitatory_pct, s=12, marker=MARK[c_], color=COND[c_], lw=0, label=c_)
     a.set_yscale('log'); a.set_yticks([.3, 1, 3, 10, 30]); a.set_yticklabels(['0.3', '1', '3', '10', '30']); a.set_ylim(.2, 60); a.minorticks_off()
-    a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Active excitatory neurons (%)'); a.legend(); save(f, 'Fig3f')
+    a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Active excitatory neurons (%)'); a.legend(); save(f, 'SuppFig3d')
 
-def fig3g():
-    d = sheet('Fig3g'); u = sheet('Fig3d'); ext = (u.umap1.min() - .5, u.umap1.max() + .5, u.umap2.min() - .5, u.umap2.max() + .5)
+def supp3e():
+    d = sheet('SuppFig3e'); u = sheet('Fig3d'); ext = (u.umap1.min() - .5, u.umap1.max() + .5, u.umap2.min() - .5, u.umap2.max() + .5)
     f, ax = plt.subplots(1, 2, figsize=(3.4, 1.9))
     for a, lab in zip(ax, ['before 11:30', 'after 13:30']):
         g = d[d.killed == lab]
         render_feature(a, g[['umap1', 'umap2']].values, g.active.astype(float).values, ext, res=200, sigma=2.0, cmap=SEQ2, vmax=.3, weight_density=False, min_cells=.25, U_bg=u[['umap1', 'umap2']].values); a.set_title(f'{lab}\n{100 * g.active.mean():.1f}% active', fontsize=6.5)
         a.set_xlim(ext[:2]); a.set_ylim(ext[2:]); a.set_aspect('equal'); a.axis('off')
-    save(f, 'Fig3g')
+    save(f, 'SuppFig3e')
 
 def main():
-    for fn in (fig3a, fig3b, fig3c, fig3d, fig3e, fig3f, fig3g): fn()
+    for fn in (fig3a, fig3b, fig3c, fig3d): fn()
 
 if __name__ == '__main__': main()
