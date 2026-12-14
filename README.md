@@ -2,7 +2,7 @@
 
 Companion repository to the manuscript by Töykkälä, Mohammed, Ravi, Scholten, Meng, Hofmann and Joseph (2026).
 
-Intracortical probes are usually judged by how many neurons they remove. In rat cortex around untethered flexible probes, we find that probes with similar chronic NeuN-density deficits differ in how far they change the shape of the neurons that remain: nuclear short axes are shortened farther from the track around 11–50 µm probes than around 6 µm probes. Penetration and implantation add a glial transcriptional response that largely subsides, with class II transcripts still raised at 18 weeks, and in a recording model built from the measured tissue, stable spike amplitude cannot reveal why units are lost.
+Intracortical probes are usually judged by how many neurons they remove. In rat cortex around untethered flexible probes, we find that probes with similar chronic NeuN-density deficits differ in how far they change the shape of the neurons that remain: nuclear short axes are shortened farther from the track around 12–50 µm probes than around 6 µm probes. Penetration and implantation add a glial transcriptional response that largely subsides, with class II transcripts still raised at 18 weeks, and in a recording model built from the measured tissue, stable spike amplitude cannot reveal why units are lost.
 
 This repository contains the code that draws every data plot in the paper from its source data.
 
@@ -24,7 +24,7 @@ Each plot is written as its own PDF and PNG, named after its panel (`output/Fig2
 
 **Toy data.** Until then, the code runs on `source_data/SourceData_toy.xlsx`, which has the same sheets and columns filled with **synthetic random values**. It is there so the code can be run and read; plots drawn from it do not show the study's results.
 
-**Processed data objects.** The single-nucleus objects analysed in the study are on Zenodo at https://doi.org/10.5281/zenodo.24891107. The adult rat cortex reference atlas used to annotate them is at https://doi.org/10.5281/zenodo.24889351, and the code that builds it is at [3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas](https://github.com/3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas).
+**Processed data objects.** The single-nucleus objects analysed in the study are on Zenodo at https://doi.org/10.5281/zenodo.24891107, together with the tables measured from the whole histology image series (per-nucleus and per-section measurements of NeuN, GFAP, IgG, MAP2 and Iba1 with the section records). The adult rat cortex reference atlas used to annotate them is at https://doi.org/10.5281/zenodo.24889351, and the code that builds it is at [3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas](https://github.com/3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas).
 
 ## What is reproduced
 
@@ -32,18 +32,18 @@ All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fi
 
 | Panel | Code | What is plotted |
 |---|---|---|
-| Fig1b | `plots/fig1.py` | NeuN against distance from the track, 11 µm probes, mean of animals per time point (far field = 1) |
-| Fig1c | `plots/fig1.py` | GFAP against distance from the track, 11 µm probes, mean of animals per time point (far field = 1) |
-| Fig1d | `plots/fig1.py` | Iba1 against distance from the track, 11 µm probes, mean of animals per time point (far field = 1) |
+| Fig1b | `plots/fig1.py` | NeuN against distance from the track, 12 µm probes, mean of animals per time point (far field = 1) |
+| Fig1c | `plots/fig1.py` | GFAP against distance from the track, 12 µm probes, mean of animals per time point (far field = 1) |
+| Fig1d | `plots/fig1.py` | Iba1 against distance from the track, 12 µm probes, mean of animals per time point (far field = 1) |
 | Fig1e | `plots/fig1.py` | Radius within which NeuN density is below 0.8 of the far field, per animal |
 | Fig1f | `plots/fig1.py` | NeuN density in the 62–123 µm bin per animal (far field = 1) |
 | Fig1g | `plots/fig1.py` | Equivalent cavity radius per animal (µm) |
 | Fig2b | `plots/fig2.py` | Long- and short-axis change of NeuN-defined nuclei within 300 µm of the wall, per animal, relative to the animal's nuclei beyond 800 µm |
 | Fig2c | `plots/fig2.py` | Short-axis change within 300 µm per animal; bar = mean |
 | Fig2d | `plots/fig2.py` | Short-axis change against distance from the wall per animal |
-| Fig2e | `plots/fig2.py` | Short-axis change at 100–300 µm, 6 µm against the mean of the 11–50 µm probes of the same animal |
+| Fig2e | `plots/fig2.py` | Short-axis change at 100–300 µm, 6 µm against the mean of the 12–50 µm probes of the same animal |
 | Fig2f | `plots/fig2.py` | Orientation of long axes relative to the animal's own 600–800 µm level |
-| Fig2g | `plots/fig2.py` | Short-axis change against distance around 11–50 µm probes, mean of animals per time point |
+| Fig2g | `plots/fig2.py` | Short-axis change against distance around 12–50 µm probes, mean of animals per time point |
 | Fig2h | `plots/fig2.py` | Nucleus area next to high minus low GFAP, per animal; chance band = ±chance_band_pct |
 | Fig2i | `plots/fig2.py` | Long-axis change observed against that predicted if only a constant rim of NeuN were lost, 100–300 µm, per animal |
 | Fig3a | `plots/fig3.py` | All 59 arrays on the first two principal axes of the 2,000 most variable genes (no group labels used) |
@@ -60,13 +60,13 @@ All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fi
 | Fig4d | `plots/fig4.py` | Neuronal composition per animal: excitatory types as % of excitatory neurons, interneuron types as % of interneurons |
 | Fig4e | `plots/fig4.py` | UMAP of 17,319 sorted NeuN-negative nuclei by population (also used for Fig. 4f, 4h and Supplementary Fig. 4a) |
 | Fig4f | `plots/fig4.py` | Newly formed oligodendrocytes as % of the oligodendrocyte lineage per animal; nuclei for the maps are in sheet Fig4e |
-| Fig4h | `plots/fig4.py` | Microglial nuclei with Cd74 and core identity (P2ry12+Cx3cr1+Csf1r+Tmem119) counts; label per animal = 100 × sum(Cd74) / sum(core) |
 | Fig4g | `plots/fig4.py` | Arrays: mean log2 signal of Gpr17, Bcas1, Enpp6, Tcf7l2, Tns3, Itpr2, Bmp4, Neu4, Fyn, relative to the mean of the craniotomy arrays of the same week |
+| Fig4h | `plots/fig4.py` | Microglial nuclei with Cd74 and core identity (P2ry12+Cx3cr1+Csf1r+Tmem119) counts; label per animal = 100 × sum(Cd74) / sum(core) |
 | Fig4i | `plots/fig4.py` | Arrays: mean log2 signal of Cd74, RT1-Da, RT1-Db1, relative to the mean of the craniotomy arrays of the same week |
 | Fig5a | `plots/fig5.py` | One draw of the recording model around a central contact (±170 µm shown), by state of each neuron |
 | Fig5b | `plots/fig5.py` | Measured NeuN density beside the track and the model's isolated units, multi-unit crossings and background power on a central contact, % of healthy |
 | Fig5c | `plots/fig5.py` | Median amplitude of the units still detected under five ways of losing units (healthy = 1) |
-| Fig5d | `plots/fig5.py` | Change in isolated units when amplitude scales with the measured nucleus-area ratio |
+| Fig5d | `plots/fig5.py` | Change in isolated units when amplitude scales with the measured nucleus-area ratio (no 4 h point: its area profile rests on one or two animals whose nuclei are enlarged, not flattened) |
 | Fig5e | `plots/fig5.py` | Unit yield per contact relative to week 1 |
 | Fig5f | `plots/fig5.py` | Neuropixels in rat cortex: units per electrode and their amplitude relative to each implant's own days 3–7 |
 | Fig5g | `plots/fig5.py` | Decoding accuracy of the lesioned circuit against a healthy circuit thinned to the same number of neurons, every seed-run and time point |

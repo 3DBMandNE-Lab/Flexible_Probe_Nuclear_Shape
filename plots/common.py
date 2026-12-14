@@ -11,23 +11,25 @@ if not SOURCE.exists():
     SOURCE = ROOT / 'source_data' / 'SourceData_toy.xlsx'
 OUT = ROOT / 'output'
 
-INK, INK2, AXC = '#1a1a1a', '#555555', '#9a9a9a'
-BLUE, ORANGE, GREY, CRAN = '#257de0', '#f47230', '#8a8f98', '#9db4d0'
-TIME = {'stab_1wk': '#f47230', '4h': '#a9cdf6', '5d': '#6aabf1', '2wk': '#338ced', '8wk': '#1b64be', '18wk': '#0e3d7e'}
+# House style: thin grey rules instead of axes, an ink line at the null value, muted labels (the style of the paper's figures).
+INK, INK2, AXC = '#222222', '#6B6B6B', '#B5B5B5'
+PURPLE, TERRA, GREY, CRAN = '#5B2A86', '#D4654A', '#9A9A9A', '#8FC1DE'
+TIME = {'stab_1wk': '#D4654A', '4h': '#C9DEE7', '5d': '#94BDCF', '2wk': '#6AA3BB', '8wk': '#3F7C97', '18wk': '#173F52'}
 TIME_ORDER = ['4h', '5d', '2wk', '8wk', '18wk']
-WEEKS = {1: '#6aabf1', 2: '#338ced', 4: '#1b64be', 18: '#0e3d7e', 0: '#a9cdf6'}
-THICK = {'6 µm': '#b8bec7', '11 µm': '#878e99', '16 µm': '#4f5661', '50 µm': '#16191d'}
-COND = {'Control': GREY, 'Stab': ORANGE, 'Implant': BLUE}
+WEEKS = {0: '#C9DEE7', 1: '#94BDCF', 2: '#6AA3BB', 4: '#3F7C97', 18: '#173F52'}
+THICK = {'6 µm': '#C9C9C9', '12 µm': '#9A9A9A', '16 µm': '#6B6B6B', '50 µm': '#222222'}
+COND = {'Control': GREY, 'Stab': TERRA, 'Implant': PURPLE}
 MARK = {'Control': 'D', 'Stab': 's', 'Implant': 'o'}
-NEURON = {'L2/3 IT': '#9dc8f7', 'L4/5 IT': '#519ced', 'L5 IT': '#257de0', 'L6 IT': '#0f4a96', 'L5 ET': '#00b894', 'L6 CT': '#007a63',
-          'L5/6 NP': '#8fdcc9', 'L6b': '#00483a', 'Pvalb': '#f47230', 'Sst': '#ec4647', 'Vip/Sncg': '#ee7fac', 'Lamp5': '#f2a600'}
-GLIA = {'Mature': '#257de0', 'Newly formed': '#00a888', 'OPC': '#6a4ce2', 'Microglia': '#f47230', 'Astrocyte': '#f2a600',
-        'Mural': '#ee7fac', 'Endothelial': '#ec4647'}
+NEURON = {'L2/3 IT': '#B9D7EA', 'L4/5 IT': '#8DB4D2', 'L5 IT': '#4F7FA3', 'L6 IT': '#2F5573', 'L5 ET': '#2E9C8F', 'L6 CT': '#1F6F66',
+          'L5/6 NP': '#9FD3C7', 'L6b': '#173F52', 'Pvalb': '#D4654A', 'Sst': '#A63A2B', 'Vip/Sncg': '#F2A983', 'Lamp5': '#E2B33C'}
+GLIA = {'Mature': '#C4C4C4', 'Newly formed': '#2E9C8F', 'OPC': '#CFB8E2', 'Microglia': '#5B2A86', 'Astrocyte': '#9A6FBE',
+        'Mural': '#C4A76A', 'Endothelial': '#8C6D31'}
 
 mpl.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 7,
-    'axes.labelsize': 7, 'xtick.labelsize': 6, 'ytick.labelsize': 6, 'text.color': INK, 'axes.labelcolor': INK, 'xtick.color': INK2,
-    'ytick.color': INK2, 'axes.edgecolor': AXC, 'axes.linewidth': .6, 'axes.spines.top': False, 'axes.spines.right': False,
-    'pdf.fonttype': 42, 'legend.frameon': False, 'legend.fontsize': 6})
+    'axes.labelsize': 7, 'xtick.labelsize': 6, 'ytick.labelsize': 6, 'text.color': INK, 'axes.labelcolor': INK2, 'xtick.color': INK2,
+    'ytick.color': INK2, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.spines.left': False, 'axes.spines.bottom': False,
+    'axes.grid': True, 'axes.grid.axis': 'y', 'grid.color': AXC, 'grid.linewidth': .35, 'axes.axisbelow': True,
+    'xtick.major.size': 0, 'ytick.major.size': 0, 'pdf.fonttype': 42, 'legend.frameon': False, 'legend.fontsize': 6})
 
 _cache = {}
 def sheet(name):
@@ -43,7 +45,7 @@ def save(f, name):
     OUT.mkdir(exist_ok=True); f.tight_layout()
     f.savefig(OUT / f'{name}.pdf'); f.savefig(OUT / f'{name}.png', dpi=300); plt.close(f)
 
-def zero(a, y=0): a.axhline(y, color='#cfcfcf', lw=.6, zorder=0)
+def zero(a, y=0): a.axhline(y, color=INK, lw=.6, zorder=1)
 
 def jitter(i, n, w=.12): return i + (np.linspace(-w, w, n) if n > 1 else np.zeros(n))
 
