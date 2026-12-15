@@ -24,7 +24,7 @@ Each plot is written as its own PDF and PNG, named after its panel (`output/Fig2
 
 **Toy data.** Until then, the code runs on `source_data/SourceData_toy.xlsx`, which has the same sheets and columns filled with **synthetic random values**. It is there so the code can be run and read; plots drawn from it do not show the study's results.
 
-**Processed data objects.** The single-nucleus objects analysed in the study are on Zenodo at https://doi.org/10.5281/zenodo.24891107, together with the tables measured from the whole histology image series (per-nucleus and per-section measurements of NeuN, GFAP, IgG, MAP2 and Iba1 with the section records). The adult rat cortex reference atlas used to annotate them is at https://doi.org/10.5281/zenodo.24889351, and the code that builds it is at [3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas](https://github.com/3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas).
+**Processed data objects.** The single-nucleus objects analysed in the study are on Zenodo at https://doi.org/10.5281/zenodo.24891107, together with the tables measured from the histology image series (per-nucleus and per-section measurements of NeuN, GFAP and Iba1 with the section records). The adult rat cortex reference atlas used to annotate them is at https://doi.org/10.5281/zenodo.24889351, and the code that builds it is at [3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas](https://github.com/3DBMandNE-Lab/Rat_Cortex_snRNA_Atlas).
 
 ## What is reproduced
 
