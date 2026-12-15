@@ -43,18 +43,6 @@ def fig3c():
 SEQ = LinearSegmentedColormap.from_list('s', ['#EDEDED', '#C9DEE7', '#6AA3BB', '#3F7C97', '#173F52'])
 SEQ2 = LinearSegmentedColormap.from_list('s2', ['#EDEDED', '#CFB8E2', '#9A6FBE', '#5B2A86'])
 
-def fig3d():
-    d = sheet('Fig3d'); fo = sheet('Fig3d_fold'); ext = (d.umap1.min() - .5, d.umap1.max() + .5, d.umap2.min() - .5, d.umap2.max() + .5)
-    groups = [('Unoperated', 'Control', '0wk'), ('Stab, 1 wk', 'Stab', '1wk'), ('Implant, 1 wk', 'Implant', '1wk'), ('Implant, 4 wk', 'Implant', '4wk'), ('Implant, 8 wk', 'Implant', '8wk')]
-    f, ax = plt.subplots(1, 5, figsize=(8, 1.9))
-    for a, (lab, c, w) in zip(ax, groups):
-        g = d[(d.condition == c) & (d.duration == w)]
-        render_feature(a, g[['umap1', 'umap2']].values, g.Gfap_per_10k.values, ext, res=110, sigma=1.4, cmap=SEQ, vmax=.45, weight_density=False, min_cells=.9, U_bg=d[['umap1', 'umap2']].values)
-        wk = int(w.rstrip('wk')); fc = 2 ** fo[(fo.condition == c) & (fo.duration == wk)].Gfap_log2_vs_unoperated_mean.mean()
-        fold = '' if c == 'Control' else f'\n{fc:.1f}× Gfap'
-        a.set_title(lab + fold, fontsize=6.5); a.set_xlim(ext[:2]); a.set_ylim(ext[2:]); a.set_aspect('equal'); a.axis('off')
-    save(f, 'Fig3d')
-
 def cosfit(t, y):
     X = np.c_[np.ones(len(t)), np.cos(2 * np.pi * t / 24), np.sin(2 * np.pi * t / 24)]; return np.linalg.lstsq(X, y, rcond=None)[0]
 def cosv(b, t): return b[0] + b[1] * np.cos(2 * np.pi * t / 24) + b[2] * np.sin(2 * np.pi * t / 24)
@@ -76,7 +64,7 @@ def supp3d():
     a.set_xlim(0, 24); a.set_xticks([0, 6, 12, 18, 24]); a.set_xlabel('Time of day (h)'); a.set_ylabel('Active excitatory neurons (%)'); a.legend(); save(f, 'SuppFig3d')
 
 def supp3e():
-    d = sheet('SuppFig3e'); u = sheet('Fig3d'); ext = (u.umap1.min() - .5, u.umap1.max() + .5, u.umap2.min() - .5, u.umap2.max() + .5)
+    d = sheet('SuppFig3e'); u = sheet('SuppFig3e_map'); ext = (u.umap1.min() - .5, u.umap1.max() + .5, u.umap2.min() - .5, u.umap2.max() + .5)
     f, ax = plt.subplots(1, 2, figsize=(3.4, 1.9))
     for a, lab in zip(ax, ['before 11:30', 'after 13:30']):
         g = d[d.killed == lab]
@@ -85,6 +73,6 @@ def supp3e():
     save(f, 'SuppFig3e')
 
 def main():
-    for fn in (fig3a, fig3b, fig3c, fig3d): fn()
+    for fn in (fig3a, fig3b, fig3c): fn()
 
 if __name__ == '__main__': main()

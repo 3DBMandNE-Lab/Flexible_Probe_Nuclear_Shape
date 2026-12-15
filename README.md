@@ -49,8 +49,7 @@ All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fi
 | Fig3a | `plots/fig3.py` | All 59 arrays on the first two principal axes of the 2,000 most variable genes (no group labels used) |
 | Fig3b | `plots/fig3.py` | Each array projected on the 1-week implant–craniotomy direction relative to same-week craniotomy, as % of the 1-week implant mean; craniotomy rows (each against the other craniotomy arrays of its week) give the grey band |
 | Fig3c | `plots/fig3.py` | log2 fold change against same-week craniotomy at 1 and 18 weeks |
-| Fig3d | `plots/fig3.py` | UMAP of the 51,896 nuclei of the 21 animals with Gfap transcripts per 10,000 counts; the plot smooths the value over neighbouring nuclei per group |
-| Fig3d_fold | `plots/fig3.py` | Per-animal Gfap (log2 against the unoperated mean); the label per group is 2^(mean of animals) |
+| SuppFig3e_map | `plots/fig3.py` | UMAP coordinates of the 51,896 nuclei of the 21 animals (grey background of Supplementary Fig. 3e) |
 | Fig4a | `plots/fig4.py` | The rat cortex reference: UMAP of 145,128 nuclei with subclass and source study (the study column is used for Supplementary Fig. 4a) |
 | Fig4b | `plots/fig4.py` | UMAP of neuronal nuclei by type |
 | Fig4c | `plots/fig4.py` | Share of each of 76 fine neuronal states in unoperated (median of animals) and operated animals |
