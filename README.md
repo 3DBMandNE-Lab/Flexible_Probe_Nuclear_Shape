@@ -69,7 +69,9 @@ All data plots of Figures 1–6 and Supplementary Figures 1–6. Micrographs (Fi
 | Fig5g | `plots/fig5.py` | Neuropixels in rat cortex: units per electrode and their amplitude relative to each implant's own days 3–7 (plotted on log2 axis) |
 | Fig6d | `plots/fig6.py` | Four measured courses on a common time axis (programme values from Fig. 3b) |
 | SuppFig1 | `plots/supp.py` | NeuN and GFAP against distance at 6, 16 and 50 µm, mean of animals per time point |
-| SuppFig2 | `plots/supp.py` | Near minus far median log2 NeuN intensity per animal; grey band = floor_mean ± 2 floor_sd |
+| SuppFig2a | `plots/supp.py` | Near minus far median log2 NeuN intensity per animal; grey band = floor_mean ± 2 floor_sd |
+| SuppFig2b_c | `plots/supp.py` | GFAP intensity and Iba1-positive cell density against distance, per animal, around the 6 µm probe and the 12–50 µm probes; 5 days to 18 weeks |
+| SuppFig2d | `plots/supp.py` | Mean over the rings 123–308 µm relative to the far field, per animal, and log2 of thick over 6 µm |
 | SuppFig3a | `plots/supp.py` | Same values as Fig. 3a; the plot colours the arrays by arm |
 | SuppFig3b | `plots/supp.py` | Share of between-animal variance in neuronal expression explained by each recorded covariate, against the 95th percentile with shuffled labels |
 | SuppFig3c | `plots/supp.py` | Clock-gene scores of each animal's neurons (mean z of Dbp, Nr1d2, Tef, Per3, Ciart; and of Bmal1, Npas2, Clock) against the hour of death; the plot fits a 24-h cosine |

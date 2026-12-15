@@ -17,11 +17,21 @@ def supp1():
     ax[0, 0].legend(fontsize=5); save(f, 'SuppFig1')
 
 def supp2():
-    d = sheet('SuppFig2'); f, a = new(); order = ['stab_1wk', '5d', '2wk', '8wk', '18wk']; m, s = d.floor_mean.iloc[0], d.floor_sd.iloc[0]
+    d = sheet('SuppFig2a'); f, a = new(); order = ['stab_1wk', '5d', '2wk', '8wk', '18wk']; m, s = d.floor_mean.iloc[0], d.floor_sd.iloc[0]
     a.axhspan(m - 2 * s, m + 2 * s, color='#EDEDED', lw=0)
     for i, tp in enumerate(order):
         v = d[d.time_point == tp].NeuN_intensity_near_minus_far_log2.values; a.scatter(jitter(i, len(v), .1), v, s=10, color=TIME[tp], lw=0); a.plot([i - .25, i + .25], [v.mean()] * 2, color=INK, lw=1)
-    zero(a); a.set_xticks(range(5)); a.set_xticklabels(['stab', '5d', '2wk', '8wk', '18wk']); a.set_ylabel('NeuN intensity, near − far (log2)'); save(f, 'SuppFig2')
+    zero(a); a.set_xticks(range(5)); a.set_xticklabels(['stab', '5d', '2wk', '8wk', '18wk']); a.set_ylabel('NeuN intensity, near − far (log2)'); save(f, 'SuppFig2a')
+    d = sheet('SuppFig2b_c')
+    for mk, name in [('GFAP', 'SuppFig2b'), ('Iba1', 'SuppFig2c')]:
+        f, a = new(); a.axvspan(123, 308, color='#EDEDED', lw=0)
+        for g, c in [('6 µm', '#9A9A9A'), ('12–50 µm', '#222222')]:
+            q = d[(d.marker == mk) & (d.probe_group == g)]; m = q.groupby('distance_um').relative_to_far_field.agg(lambda v: np.exp(np.log(v.clip(lower=1e-3)).mean())); a.plot(m.index, m.values, color=c, lw=1.2, label=g)
+        zero(a, 1); a.set_yscale('log'); a.set_xlabel('Distance from track (µm)'); a.set_ylabel(f'{mk} (far field = 1)'); a.legend(fontsize=5); save(f, name)
+    d = sheet('SuppFig2d'); f, a = new()
+    for i, mk in enumerate(['GFAP', 'Iba1']):
+        g = d[d.marker == mk]; v = g.log2_thick_over_6um.values; a.scatter(jitter(i, len(v), .15), v, s=10, color=[TIME[t] for t in g.time_point], lw=0); a.plot([i - .25, i + .25], [v.mean()] * 2, color=INK, lw=1)
+    zero(a); a.set_xticks([0, 1]); a.set_xticklabels(['GFAP', 'Microglia']); a.set_ylabel('12–50 µm over 6 µm (log2), 123–308 µm'); save(f, 'SuppFig2d')
 
 def supp3():
     d = sheet('SuppFig3a'); f, a = new(2.4, 2.2)
